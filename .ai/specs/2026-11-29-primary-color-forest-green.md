@@ -1,6 +1,6 @@
 # Change primary color to forest green
 
-Status: **proposed** — design settled, not implemented.
+Status: **implemented** — green-900 (Tailwind green-900, `#14532d`) shipped.
 
 Implements: [#195 — change primary color to forest green](https://github.com/slawekniewiadomski/sew-craft/issues/195)
 Supersedes: the brand-color decision of
@@ -189,20 +189,20 @@ Primary-colored surfaces affected (all inherit the token automatically):
 
 ## Acceptance criteria
 
-- [ ] `--primary` in `frontend/src/assets/main.css` is
+- [x] `--primary` in `frontend/src/assets/main.css` is
       `oklch(0.393 0.095 152.535)` (green-900), replacing orange-700, with the
       adjacent comment updated to describe the new shade.
-- [ ] `--ring` uses the same green value.
-- [ ] `--primary-foreground` remains `oklch(0.985 0 0)`.
-- [ ] `frontend/tests/assets/main.test.ts` asserts green-900 for `--primary` and
+- [x] `--ring` uses the same green value.
+- [x] `--primary-foreground` remains `oklch(0.985 0 0)`.
+- [x] `frontend/tests/assets/main.test.ts` asserts green-900 for `--primary` and
       `--ring`, keeps the foreground and `--dimension-reference` assertions, and
       asserts the orange-700 literal is absent from the stylesheet.
-- [ ] `--dimension-reference`, `--dimension-derived`, `--dimension-formula`,
+- [x] `--dimension-reference`, `--dimension-derived`, `--dimension-formula`,
       `--annotation`, `--mark`, `PIECE_COLORS`, `SEAM_ALLOWANCE_COLOR` and
       `FOLD_COLOR` are unchanged.
-- [ ] Default buttons, the active ribbon tool, selected canvas points/entities,
+- [x] Default buttons, the active ribbon tool, selected canvas points/entities,
       the sidebar resize handle and focus rings render forest green in a browser.
-- [ ] `npm run test:coverage` stays at **100 %** for statements, branches,
+- [x] `npm run test:coverage` stays at **100 %** for statements, branches,
       functions and lines; `format`, `typecheck`, `lint`, `format:check` and
       `build` are green, and the backend gate still passes.
 
