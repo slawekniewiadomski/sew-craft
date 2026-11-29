@@ -176,6 +176,45 @@ you started it by hand or through the committed `feature-issue` cezar workflow
 **Never merge.** Merging is the maintainer's step (`om-approve-merge-pr`); leave
 the PR ready for a human to review and merge.
 
+### Board-driven work
+
+The GitHub Projects board (`#7`) is the control plane; `./.ai/scripts/board.sh` is the
+machine contract. Every status move also writes the matching label, so issues-as-data
+never disagree with the board. Use the script — never edit the Status field by hand.
+
+| Column       | Moved by            | Label mirror | What happens                                             |
+| ------------ | ------------------- | ------------ | -------------------------------------------------------- |
+| Backlog      | human               | —            | Landed; a human shapes the ask. Nothing runs.            |
+| Spec         | human (trigger)     | `in-progress`| Spec agent drafts with you in the session, writes the spec into the issue body, moves the card on — no branch, no PR |
+| Spec-Ready   | agent, then human   | `spec-ready` | You approve or edit the spec in the issue. Nothing is merged here. |
+| Todo         | human (trigger)     | —            | Approved to build; the dispatcher claims it within 5 min |
+| In Progress  | agent on claim, or human | `in-progress`| Implements the spec; the spec file is the first commit of the PR |
+| PR Ready     | agent               | `review`     | Agent stopped; **a human reviews and merges**.           |
+| Done         | GitHub workflow     | —            | The merge closes the issue; the card follows.            |
+
+Rules for agents:
+
+- **Only Spec and Todo are triggers.** Never move a card into either column, and never
+  re-open a card a human moved by hand.
+- **Claim before working:** `board.sh claim <n> spec|implement` (label + assignee +
+  comment; an implement claim also moves the card to In Progress). It is the lock;
+  a claimed card is not picked up again.
+- **Move your own card forward** when the phase is done (`board.sh set <n> spec-ready`,
+  `board.sh set <n> "PR Ready"`), and stop there.
+- **Never touch PR Ready or Done, never merge.** If the validation gate cannot pass,
+  comment what failed and `board.sh release <n> "<reason>"`.
+- **If `board.sh` is missing** in your checkout, comment what is blocked and stop. Never
+  fall back to a label-only move: that leaves the card and its labels disagreeing, and
+  the board is the control plane.
+- **`human` means a person owns it.** Never claim, move or comment on a card that
+  carries it; the dispatcher skips those silently. `board.sh human <n> @login`
+  hands a card over, `board.sh agent <n>` gives it back.
+- A card in Todo without the spec marker `<!-- gh-ai-workflow:spec -->` in its body
+  is not ready — say so instead of guessing.
+
+The dispatcher (OpenChamber scheduled task, every 5 minutes) only claims and launches;
+it never does the work. A daily watchdog releases claims with no activity for 6 hours.
+
 ### Definition of done
 
 - [ ] Feature matches the spec's acceptance criteria.
