@@ -5,8 +5,8 @@
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
-  /* Blue-700 #1d4ed8: the single brand accent, 6.7:1 on the white label. */
-  --primary: oklch(0.488 0.243 264.376);
+  /* Orange-700 #c2410c: the single brand accent, 5.18:1 on the white label. */
+  --primary: oklch(0.553 0.195 38.402);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -30,7 +30,7 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   /* Focus rings follow the brand accent. */
-  --ring: oklch(0.488 0.243 264.376);
+  --ring: oklch(0.553 0.195 38.402);
   --radius: 0.5rem;
 }
 

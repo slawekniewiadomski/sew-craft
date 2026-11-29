@@ -1,9 +1,8 @@
 
 # Change primary color to deep orange
 
-Status: **proposed** — awaiting approval on the Spec-Ready column. The shade,
-focus-ring behavior and scope are settled below; see Open Questions for the one
-decision a reviewer may want to revisit.
+Status: **implemented** — orange-700 shipped for #191; see the implementation
+PR. The shade, focus-ring behavior and scope are recorded below.
 
 Implements: [#191 — Change primary color to deep orange](https://github.com/slawekniewiadomski/sew-craft/issues/191)
 Supersedes: the brand-color decision of
@@ -184,19 +183,19 @@ Primary-colored surfaces affected (all inherit the token automatically):
 
 ## Acceptance criteria
 
-- [ ] `--primary` in `frontend/src/assets/main.css` is
+- [x] `--primary` in `frontend/src/assets/main.css` is
       `oklch(0.553 0.195 38.402)` (orange-700), replacing blue-700.
-- [ ] `--ring` uses the same orange value.
-- [ ] `--primary-foreground` remains `oklch(0.985 0 0)`.
-- [ ] `frontend/tests/assets/main.test.ts` asserts orange-700 for `--primary` and
+- [x] `--ring` uses the same orange value.
+- [x] `--primary-foreground` remains `oklch(0.985 0 0)`.
+- [x] `frontend/tests/assets/main.test.ts` asserts orange-700 for `--primary` and
       `--ring`, keeps the foreground assertion, and no longer asserts blue-700 as
       the brand value — without asserting blue-700 is absent from the stylesheet
       (it stays on `--dimension-reference`).
-- [ ] `--dimension-reference`, `--dimension-derived`, `PIECE_COLORS`,
+- [x] `--dimension-reference`, `--dimension-derived`, `PIECE_COLORS`,
       `SEAM_ALLOWANCE_COLOR` and `FOLD_COLOR` are unchanged.
-- [ ] Default buttons, the active ribbon tool, selected canvas points/entities, the
+- [x] Default buttons, the active ribbon tool, selected canvas points/entities, the
       sidebar resize handle and focus rings render deep orange in a browser.
-- [ ] `npm run test:coverage` stays at **100 %** for statements, branches,
+- [x] `npm run test:coverage` stays at **100 %** for statements, branches,
       functions and lines; `format`, `typecheck`, `lint`, `format:check` and
       `build` are green, and the backend gate still passes.
 
