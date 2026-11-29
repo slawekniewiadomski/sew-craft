@@ -5,9 +5,9 @@ import { describe, expect, it } from 'vitest';
 
 const stylesheet = readFileSync(resolve(process.cwd(), 'src/assets/main.css'), 'utf8');
 
+const GREEN_900 = 'oklch(0.393 0.095 152.535)';
 const ORANGE_700 = 'oklch(0.553 0.195 38.402)';
 const BLUE_700 = 'oklch(0.488 0.243 264.376)';
-const GREEN_600 = 'oklch(0.627 0.194 149.214)';
 
 function rootToken(name: string): string | undefined {
   const rootBlock = stylesheet.match(/:root\s*\{([\s\S]*?)\}/)?.[1] ?? '';
@@ -15,12 +15,12 @@ function rootToken(name: string): string | undefined {
 }
 
 describe('theme tokens', () => {
-  it('uses orange-700 for the primary color', () => {
-    expect(rootToken('--primary')).toBe(ORANGE_700);
+  it('uses green-900 for the primary color', () => {
+    expect(rootToken('--primary')).toBe(GREEN_900);
   });
 
   it('keeps the focus ring in sync with the primary color', () => {
-    expect(rootToken('--ring')).toBe(ORANGE_700);
+    expect(rootToken('--ring')).toBe(GREEN_900);
   });
 
   it('keeps the primary foreground near-white', () => {
@@ -31,7 +31,7 @@ describe('theme tokens', () => {
     expect(rootToken('--dimension-reference')).toBe(BLUE_700);
   });
 
-  it('no longer contains the green-600 brand value', () => {
-    expect(stylesheet).not.toContain(GREEN_600);
+  it('no longer contains the orange-700 brand value', () => {
+    expect(stylesheet).not.toContain(ORANGE_700);
   });
 });
