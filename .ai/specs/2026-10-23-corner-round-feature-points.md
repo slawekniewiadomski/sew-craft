@@ -100,7 +100,7 @@ existing single source of derived geometry stays single.
   the document, independent of hover, with `data-entity-id` so existing hit
   testing, selection and snapping apply unchanged.
 - Feature dots are drawn **before** the draggable point layer so radius handles
-  and other authored points stay on top; 3 mm radius in world units,
+  and other authored points stay on top; 4 mm radius in world units,
   `fill-background` with a `stroke-muted-foreground` ring, promoted to the primary
   colour when their round is selected.
 - `onPointerDown` in select mode selects a derived point but does not start a
@@ -171,7 +171,7 @@ their parameters, but the **documented derived-entity contract** grows:
   handles, which keep their existing names; the spec does not claim the dots are
   announced to assistive technology.
 - **Clutter limit:** a document with many rounds shows many dots. V1 accepts
-  this with a muted 3 mm mark in world units (one step smaller than the 4 mm
+  this with a muted 4 mm mark in world units (one step smaller than the 5 mm
   authored point, and like it scaled by the viewport); a per-document "show
   derived points" toggle is deferred.
 

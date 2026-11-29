@@ -551,6 +551,8 @@ describe('PatternCanvas', () => {
     expect(pointCircle(wrapper, 'a').classes()).toContain('fill-primary');
     expect(pointCircle(wrapper, 'd').classes()).toContain('fill-muted-foreground');
     expect(pointCircle(wrapper, 'b').classes()).toContain('fill-foreground');
+    expect(pointCircle(wrapper, 'b').attributes('r')).toBe('5');
+    expect(wrapper.find('[data-testid="selection-handle"]').attributes('r')).toBe('9');
     expect(wrapper.find('[data-testid="selection-handle"]').exists()).toBe(true);
     expect(wrapper.find('[data-entity-id="bc"]').attributes('stroke-dasharray')).toBe('4 4');
     expect(wrapper.find('[data-entity-id="ab"]').attributes('stroke-dasharray')).toBeUndefined();
@@ -4207,7 +4209,7 @@ describe('corner round feature points', () => {
     expect(featureIds(wrapper)).toEqual(['r1:center', 'r1:a', 'r1:b']);
 
     const centre = wrapper.find('[data-testid="corner-round-feature-r1:center"]');
-    expect(centre.attributes('r')).toBe('3');
+    expect(centre.attributes('r')).toBe('4');
     expect(centre.attributes('cx')).toBe('90');
     expect(centre.attributes('cy')).toBe('10');
     expect(centre.classes()).toContain('fill-background');
