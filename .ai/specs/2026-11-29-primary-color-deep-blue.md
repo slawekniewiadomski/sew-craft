@@ -1,7 +1,8 @@
 # Primary color: deep blue
 
-Status: **proposed** — the three design questions below were answered by the
-maintainer in the spec session before drafting.
+Status: **implemented** — landed in the implementation PR that closes
+[#188](https://github.com/slawekniewiadomski/sew-craft/issues/188); the blue-700
+value can be reverted mechanically to green-600.
 
 Implements: [#188 — Change primary color to deep blue](https://github.com/slawekniewiadomski/sew-craft/issues/188)
 Supersedes: the brand-color decision of
@@ -186,18 +187,18 @@ Before (green-600)               After (blue-700)
 
 ## 📋 Acceptance criteria
 
-- [ ] `--primary` in `frontend/src/assets/main.css` is
+- [x] `--primary` in `frontend/src/assets/main.css` is
       `oklch(0.488 0.243 264.376)` (blue-700), replacing the green value.
-- [ ] `--ring` uses the same blue value, so focus rings are deep blue.
-- [ ] `--primary-foreground` remains `oklch(0.985 0 0)`.
-- [ ] `frontend/tests/assets/main.test.ts` asserts the blue-700 value for
+- [x] `--ring` uses the same blue value, so focus rings are deep blue.
+- [x] `--primary-foreground` remains `oklch(0.985 0 0)`.
+- [x] `frontend/tests/assets/main.test.ts` asserts the blue-700 value for
       `--primary` and `--ring`, keeps the foreground assertion, and no longer
       asserts green-600 as the brand value (green must be absent instead).
-- [ ] Default buttons, the active ribbon tool, selected canvas points/entities,
+- [x] Default buttons, the active ribbon tool, selected canvas points/entities,
       the sidebar resize handle and focus rings render deep blue in a browser.
-- [ ] `--dimension-reference`, `PIECE_COLORS`, `SEAM_ALLOWANCE_COLOR` and
+- [x] `--dimension-reference`, `PIECE_COLORS`, `SEAM_ALLOWANCE_COLOR` and
       `FOLD_COLOR` are unchanged.
-- [ ] `npm run test:coverage` stays at **100 %** for statements, branches,
+- [x] `npm run test:coverage` stays at **100 %** for statements, branches,
       functions and lines; `format`, `typecheck`, `lint`, `format:check` and
       `build` are green, and the backend gate still passes.
 
