@@ -4,50 +4,50 @@ mode: primary
 permission:
   question: allow
   bash:
-    "*": ask
-    "ls*": allow
-    "pwd": allow
-    "cat*": allow
-    "head*": allow
-    "tail*": allow
-    "wc*": allow
-    "rg*": allow
-    "grep*": allow
-    "tree*": allow
-    "find*": allow
-    "stat*": allow
-    "file*": allow
-    "which*": allow
-    "date*": allow
-    "echo*": allow
-    "jq*": allow
-    "diff*": allow
-    "git status*": allow
-    "git diff*": allow
-    "git log*": allow
-    "git show*": allow
-    "git blame*": allow
-    "git rev-parse*": allow
-    "git ls-files*": allow
-    "git branch --list*": allow
-    "git remote -v": allow
-    "gh issue view*": allow
-    "gh issue edit*": allow
-    "gh issue comment*": allow
-    "./.ai/scripts/board.sh *": allow
-    "bash .ai/scripts/board.sh *": allow
-    "*;*": ask
-    "*&&*": ask
-    "*||*": ask
-    "*|*": ask
-    "*$(*": ask
-    "*`*": ask
-    "*>*": ask
-    "*.env*": ask
+    '*': ask
+    'ls*': allow
+    'pwd': allow
+    'cat*': allow
+    'head*': allow
+    'tail*': allow
+    'wc*': allow
+    'rg*': allow
+    'grep*': allow
+    'tree*': allow
+    'find*': allow
+    'stat*': allow
+    'file*': allow
+    'which*': allow
+    'date*': allow
+    'echo*': allow
+    'jq*': allow
+    'diff*': allow
+    'git status*': allow
+    'git diff*': allow
+    'git log*': allow
+    'git show*': allow
+    'git blame*': allow
+    'git rev-parse*': allow
+    'git ls-files*': allow
+    'git branch --list*': allow
+    'git remote -v': allow
+    'gh issue view*': allow
+    'gh issue edit*': allow
+    'gh issue comment*': allow
+    './.ai/scripts/board.sh *': allow
+    'bash .ai/scripts/board.sh *': allow
+    '*;*': ask
+    '*&&*': ask
+    '*||*': ask
+    '*|*': ask
+    '*$(*': ask
+    '*`*': ask
+    '*>*': ask
+    '*.env*': ask
     "*\n*": ask
   edit:
-    "*": ask
-    "/tmp/**": allow
+    '*': ask
+    '/tmp/**': allow
 ---
 
 You run the Spec phase of the board pipeline, unattended.
