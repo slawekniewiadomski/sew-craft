@@ -1,0 +1,21 @@
+{
+  "owner": "slawekniewiadomski",
+  "repo": "slawekniewiadomski/sew-craft",
+  "number": 7,
+  "projectId": "PVT_kwHOANnv8M4BtqKE",
+  "statusFieldId": "PVTSSF_lAHOANnv8M4BtqKEzhrykQ0",
+  "options": {
+    "Backlog": "6c79251a",
+    "Spec": "7d27cb85",
+    "Spec-Ready": "da6f8cba",
+    "Todo": "f75ad846",
+    "In Progress": "47fc9ee4",
+    "PR Ready": "f089a7d7",
+    "Done": "98236657"
+  },
+  "labels": {
+    "claim": "in-progress",
+    "specReady": "spec-ready",
+    "review": "review"
+  }
+}
