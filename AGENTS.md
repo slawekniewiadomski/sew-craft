@@ -182,15 +182,15 @@ The GitHub Projects board (`#7`) is the control plane; `./.ai/scripts/board.sh` 
 machine contract. Every status move also writes the matching label, so issues-as-data
 never disagree with the board. Use the script — never edit the Status field by hand.
 
-| Column       | Moved by            | Label mirror | What happens                                             |
-| ------------ | ------------------- | ------------ | -------------------------------------------------------- |
-| Backlog      | human               | —            | Landed; a human shapes the ask. Nothing runs.            |
-| Spec         | human (trigger)     | `in-progress`| Spec agent drafts with you in the session, writes the spec into the issue body, moves the card on — no branch, no PR |
-| Spec-Ready   | agent, then human   | `spec-ready` | You approve or edit the spec in the issue. Nothing is merged here. |
-| Todo         | human (trigger)     | —            | Approved to build; the dispatcher claims it within 5 min |
-| In Progress  | agent on claim, or human | `in-progress`| Implements the spec; the spec file is the first commit of the PR |
-| PR Ready     | agent               | `review`     | Agent stopped; **a human reviews and merges**.           |
-| Done         | GitHub workflow     | —            | The merge closes the issue; the card follows.            |
+| Column      | Moved by                 | Label mirror  | What happens                                                                                                         |
+| ----------- | ------------------------ | ------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Backlog     | human                    | —             | Landed; a human shapes the ask. Nothing runs.                                                                        |
+| Spec        | human (trigger)          | `in-progress` | Spec agent drafts with you in the session, writes the spec into the issue body, moves the card on — no branch, no PR |
+| Spec-Ready  | agent, then human        | `spec-ready`  | You approve or edit the spec in the issue. Nothing is merged here.                                                   |
+| Todo        | human (trigger)          | —             | Approved to build; the dispatcher claims it within 5 min                                                             |
+| In Progress | agent on claim, or human | `in-progress` | Implements the spec; the spec file is the first commit of the PR                                                     |
+| PR Ready    | agent                    | `review`      | Agent stopped; **a human reviews and merges**.                                                                       |
+| Done        | GitHub workflow          | —             | The merge closes the issue; the card follows.                                                                        |
 
 Rules for agents:
 
